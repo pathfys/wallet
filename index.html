@@ -558,7 +558,7 @@ a.tlink{color:var(--primary-2);font-weight:600;}
 .dn-seg button.on svg{filter:none;transform:scale(1.08) rotate(-8deg);}
 .dn-body-anim{animation:viewIn .32s var(--ease);}
 /* star packs */
-.dn-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.dn-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
 .dn-pack{position:relative;text-align:left;display:flex;flex-direction:column;padding:14px 14px 13px;border-radius:var(--r-lg);background:var(--panel);border:1px solid var(--line);
   transition:border-color .25s var(--ease),box-shadow .25s var(--ease),background .25s var(--ease),transform .15s var(--ease);}
 .dn-pack:active,.dn-plan:active{transform:scale(.975);}
@@ -569,12 +569,12 @@ a.tlink{color:var(--primary-2);font-weight:600;}
 .dn-stars svg + svg{margin-left:-8px;}
 .dn-qty{font-size:21px;font-weight:800;font-family:var(--mono);letter-spacing:-.03em;line-height:1.1;}
 .dn-unit{font-size:12px;color:var(--ink-3);font-weight:600;}
-.dn-price{margin-top:10px;font-size:14.5px;font-weight:800;display:flex;align-items:baseline;gap:4px;white-space:nowrap;}
+.dn-price{margin-top:10px;font-size:14.5px;font-weight:800;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:4px;padding-right:26px;}
 .dn-price small{font-size:10.5px;color:var(--ink-3);font-weight:700;}
-.dn-price.na{color:var(--ink-4);}
+.dn-price.na{color:var(--ink-3);font-size:12.5px;font-weight:700;}
 .dn-tag{position:absolute;top:10px;right:10px;font-size:10px;font-weight:800;letter-spacing:.02em;padding:3px 8px;border-radius:8px;}
 .dn-tag.hot{color:#fff;background:linear-gradient(135deg,#ff8a3c,#f5375d);}
-.dn-tag.best{color:var(--buy);background:var(--buy-ghost);}
+.dn-tag.best{color:#128a5c;background:rgba(46,189,133,.16);}
 .dn-check{position:absolute;right:10px;bottom:11px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;
   background:var(--star);transform:scale(0);transition:transform .28s cubic-bezier(.3,1.6,.5,1);}
 .dn-check svg{width:13px;height:13px;stroke-width:3.2;}
@@ -610,13 +610,13 @@ a.tlink{color:var(--primary-2);font-weight:600;}
 .dn-plan.on .dn-radio::after{transform:scale(1);}
 .dn-plan .pt{min-width:0;}
 .dn-plan .pt b{font-size:15.5px;font-weight:800;display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
-.dn-plan .pt span{font-size:12px;color:var(--ink-3);font-weight:600;}
+.dn-plan .pt > span{display:block;font-size:12px;color:var(--ink-3);font-weight:600;}
 .dn-plan .pp{margin-left:auto;text-align:right;flex:0 0 auto;}
 .dn-plan .pp b{font-size:17px;font-weight:800;font-family:var(--mono);letter-spacing:-.02em;display:block;line-height:1.15;}
 .dn-plan .pp span{font-size:10.5px;color:var(--ink-3);font-weight:700;}
-.dn-save{font-size:10.5px;font-weight:800;color:#fff;padding:2px 7px;border-radius:7px;background:linear-gradient(135deg,#8b5cf6,#e05ccf);letter-spacing:.01em;}
-.dn-plan .dn-tag{position:static;}
-.dn-tag.pop{color:var(--prem);background:var(--prem-ghost);}
+.dn-save{font-style:normal;font-size:10.5px;font-weight:800;color:#fff;padding:2px 7px;border-radius:7px;background:linear-gradient(135deg,#8b5cf6,#e05ccf);letter-spacing:.01em;white-space:nowrap;}
+.dn-plan > .dn-tag{position:absolute;top:-9px;right:14px;box-shadow:0 0 0 3px var(--bg);}
+.dn-tag.pop{color:#fff;background:linear-gradient(135deg,#8b5cf6,#d45ad0);}
 /* recipient */
 .dn-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px;}
 .dn-rmode{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;}
@@ -625,9 +625,9 @@ a.tlink{color:var(--primary-2);font-weight:600;}
 .dn-rmode button svg{width:17px;height:17px;}
 .dn-rmode button.on{background:var(--primary-ghost);border-color:var(--primary);color:var(--primary);}
 .dn-me{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:13px;background:var(--panel-2);border:1px solid var(--line);}
-.dn-me .who{min-width:0;}
+.dn-me .who{min-width:0;flex:1;}
 .dn-me .who b{font-size:14.5px;font-weight:700;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.dn-me .who span{font-size:12.5px;color:var(--primary);font-weight:700;}
+.dn-me .who span{display:block;font-size:12.5px;color:var(--primary);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .dn-me .ok{margin-left:auto;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--buy);color:#fff;flex:0 0 auto;}
 .dn-me .ok svg{width:14px;height:14px;stroke-width:3;}
 .dn-ava{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:16px;flex:0 0 auto;
@@ -636,15 +636,15 @@ a.tlink{color:var(--primary-2);font-weight:600;}
 .dn-at::before{content:"@";position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--ink-3);font-weight:700;font-size:15px;pointer-events:none;}
 .dn-at .input{padding-left:33px;}
 .dn-hint{font-size:11.5px;color:var(--ink-3);font-weight:600;margin:8px 2px 0;}
-.dn-hint.bad{color:var(--sell);} .dn-hint.good{color:var(--buy);}
+.dn-hint.bad{color:var(--sell);} .dn-hint.good{color:#128a5c;}
 /* sticky checkout bar */
-.dn-sum{position:sticky;z-index:5;bottom:calc(var(--tabbar-h) + 24px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px));
+.dn-sum{position:sticky;z-index:5;bottom:calc(91px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px));
   margin-top:14px;display:flex;align-items:center;gap:12px;padding:11px 11px 11px 16px;border-radius:20px;
-  background:color-mix(in srgb,var(--panel) 86%,transparent);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);
+  background:color-mix(in srgb,var(--panel) 93%,transparent);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);
   border:1px solid color-mix(in srgb,var(--line) 80%,transparent);box-shadow:0 18px 40px -22px rgba(15,19,25,.5),0 2px 10px -6px rgba(15,19,25,.18);}
 .dn-sum-l{min-width:0;flex:1;}
 .dn-sum .k{display:block;font-size:11.5px;color:var(--ink-3);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.dn-total{display:block;font-size:22px;font-weight:800;font-family:var(--mono);letter-spacing:-.03em;line-height:1.15;white-space:nowrap;margin-top:2px;}
+.dn-total{display:block;font-size:22px;font-weight:800;font-family:var(--mono);letter-spacing:-.03em;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;}
 .dn-total small{font-size:11px;font-family:var(--font);color:var(--ink-3);font-weight:700;margin-left:5px;letter-spacing:0;}
 .dn-cta{position:relative;overflow:hidden;flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 18px;border-radius:15px;
   font-size:15px;font-weight:800;transition:transform .15s var(--ease),filter .25s var(--ease),opacity .25s var(--ease),box-shadow .25s var(--ease);}
@@ -666,12 +666,13 @@ a.tlink{color:var(--primary-2);font-weight:600;}
 .dn-step span{font-size:12.5px;color:var(--ink-3);line-height:1.45;}
 /* confirm / orders */
 .dn-conf{display:flex;align-items:center;gap:14px;padding:14px;border-radius:var(--r-lg);margin-bottom:6px;color:#fff;}
-.dn-conf.stars{background:linear-gradient(135deg,#ffb52e 0%,#f08a0c 55%,#e0620b 100%);}
+.dn-conf.stars{background:linear-gradient(135deg,#f59e0b 0%,#e07a0b 55%,#c2560c 100%);}
 .dn-conf.premium{background:linear-gradient(135deg,#6b8cff 0%,#8b5cf6 52%,#d45ad0 100%);}
-.dn-conf .ic{width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.2);display:grid;place-items:center;flex:0 0 auto;}
+.dn-conf .ic{width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.94);box-shadow:0 6px 14px -8px rgba(0,0,0,.35);display:grid;place-items:center;flex:0 0 auto;}
+.dn-conf > div{min-width:0;}
 .dn-conf .ic svg{width:34px;height:34px;}
-.dn-conf b{font-size:17px;font-weight:800;display:block;letter-spacing:-.01em;}
-.dn-conf span{font-size:13px;opacity:.92;font-weight:600;}
+.dn-conf b{font-size:17px;font-weight:800;display:block;letter-spacing:-.01em;overflow-wrap:anywhere;text-shadow:0 1px 2px rgba(0,0,0,.16);}
+.dn-conf > div > span{display:block;font-size:13px;opacity:.95;font-weight:600;overflow-wrap:anywhere;text-shadow:0 1px 2px rgba(0,0,0,.16);}
 .dn-ord-ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;}
 .dn-ord-ic.stars{background:var(--star-ghost);} .dn-ord-ic.premium{background:var(--prem-ghost);}
 .dn-ord-ic svg{width:24px;height:24px;}
@@ -679,14 +680,26 @@ a.tlink{color:var(--primary-2);font-weight:600;}
 .dn-ord:active{background:var(--panel-2);}
 .dn-ord .t{min-width:0;flex:1;}
 .dn-ord .t b{font-size:14.5px;font-weight:700;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.dn-ord .t span{display:block;font-size:12px;color:var(--ink-3);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.dn-ord .r{text-align:right;flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:5px;}
+.dn-ord .t .sub{display:block;font-size:12px;color:var(--ink-3);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.dn-ord .t .statetag{display:inline-block;margin-top:6px;}
+.dn-ord .r{text-align:right;flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:1px;align-self:flex-start;padding-top:1px;}
+.dn-ord .r small{font-size:10.5px;color:var(--ink-3);font-weight:700;white-space:nowrap;}
 .dn-ord .r b{font-size:14px;font-weight:800;font-family:var(--mono);}
 .dn-badge{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--sell);color:#fff;font-size:10.5px;font-weight:800;display:grid;place-items:center;font-family:var(--mono);}
 .dn .iconbtn{position:relative;}
 /* gold star on the active tab */
 .tab[data-tab="donate"] svg path{transition:fill .3s var(--ease),stroke .3s var(--ease);}
 .tab[data-tab="donate"].on svg path{fill:#f5a524;stroke:#f5a524;}
+.dn .pill.dn-draft{color:#8a5a00;background:#fff1c2;white-space:nowrap;}
+.dn-draft .s{display:none;}
+body.dn-on #toast{bottom:calc(178px + env(safe-area-inset-bottom) + var(--tg-safe-area-inset-bottom,0px));}
+@media (max-width:374px){
+  .dn-cta{padding:13px 14px;font-size:14.5px;}
+  .dn-sum .dn-cta svg{display:none;}
+  .dn-total{font-size:19px;}
+  .dn-sum{gap:10px;padding-left:14px;}
+}
+@media (max-width:359px){ .dn-draft .l{display:none;} .dn-draft .s{display:inline;} }
 @media (prefers-reduced-motion:reduce){.dn-fx svg,.dn-hero-ic,.dn-cta::after{animation:none;}}
 </style>
 </head>
@@ -799,30 +812,47 @@ const PINS=[
 ];
 
 /* ---------- Донат: Telegram Stars / Premium — ЦЕНЫ В РУБЛЯХ ПМР ----------
-   Все цены и товары меняются только здесь.
-   • price: null  → на карточке «—», заказать нельзя (цена уточняется).
-   • tag          → бейдж на карточке: {t:"Хит",k:"hot"} | {t:"Выгодно",k:"best"} | {t:"Популярно",k:"pop"}.
-   • draft: true  → в шапке вкладки плашка «Цены предварительные». Поставьте false,
-                    когда цены утверждены.
-   • manager      → ник менеджера без @ (напр. "pmr_support"). Если задан, после
-                    оформления заказа откроется чат с ним и готовым текстом заказа. */
+   Все цены и товары вкладки «Донат» меняются ТОЛЬКО здесь.
+
+   Как писать цены:
+   • Только числа, без кавычек: price:76 (не "76").
+   • Дробная часть — через ТОЧКУ: price:75.5 (НЕ 75,5 — запятая сломает всё приложение).
+   • price:null или 0 — на карточке «Цена уточняется», этот товар заказать нельзя.
+
+   Строка пакета звёзд:  {qty:250, price:76},        ← qty — количество звёзд
+   Строка плана Premium: {months:6, price:290},      ← months — срок в месяцах
+   Строки можно добавлять, удалять и менять местами (не забывайте запятую в конце строки).
+   • tag:{t:"Хит",k:"hot"} | {t:"Выгодно",k:"best"} | {t:"Популярно",k:"pop"} — бейдж (по желанию).
+   • default:true — что выбрано при открытии вкладки (одна строка в каждом списке).
+   • Скидка «−X%» у Premium считается от цены за месяц самого короткого плана.
+
+   Остальные поля:
+   • draft     — true: плашка «Цены предварительные» и предупреждение при оформлении.
+                 Поставьте false, когда цены утверждены.
+   • currency  — подпись валюты возле цен.
+   • manager   — ник менеджера в Telegram без @ (напр. "pmr_support"). Если задан,
+                 после оформления откроется чат с ним и готовым текстом заказа.
+                 Пусто — заказ только сохраняется в «Мои заказы» как заявка.
+   • starRate  — цена 1 звезды для «Своего количества» (итог округляется вверх до рубля).
+   • starsMin / starsMax — сколько звёзд можно заказать в «Своём количестве»;
+     starsStep — шаг кнопок − и +. */
 const DONATE={
   draft:true,
   currency:"руб. ПМР",
   manager:"",
-  starRate:0.3,             // цена 1 звезды при «своём количестве», руб. ПМР
+  starRate:0.3,
   starsMin:50, starsMax:100000, starsStep:50,
   stars:[
     {qty:50,   price:16},
     {qty:100,  price:31},
-    {qty:250,  price:76,  tag:{t:"Хит",k:"hot"}},
+    {qty:250,  price:76,  tag:{t:"Хит",k:"hot"}, default:true},
     {qty:500,  price:150},
     {qty:1000, price:295, tag:{t:"Выгодно",k:"best"}},
     {qty:2500, price:730},
   ],
   premium:[
     {months:3,  price:220},
-    {months:6,  price:290, tag:{t:"Популярно",k:"pop"}},
+    {months:6,  price:290, tag:{t:"Популярно",k:"pop"}, default:true},
     {months:12, price:520},
   ],
 };
@@ -1366,6 +1396,7 @@ function coinGlyph(sym){
 
 /* ===================== RENDER ===================== */
 function render(){
+  document.body.classList.toggle("dn-on", !!(S.hasWallet && !S.locked && view==="donate"));
   if(!S.hasWallet){ renderOnboarding(); return; }
   if(S.locked){ renderLock(); return; }
   // mandatory registration — a dedicated screen after wallet creation / unlock
@@ -1381,7 +1412,7 @@ function renderCurrent(){
   if(needsRegistration()) return; // don't overwrite the mandatory registration screen
   if(view==="home") renderHome();
   else if(view==="p2p") renderP2P();
-  else if(view==="donate") renderDonate();
+  else if(view==="donate"){ if(document.querySelector("#app > .screen.dn")) dnRefreshLight(); else renderDonate(); }
   else if(view==="profile") renderProfile();
   else if(view==="admin") renderAdmin();
   else if(view==="settings") renderSettings();
@@ -1753,13 +1784,51 @@ function renderTabbar(){
 }
 
 /* ===================== ДОНАТ: Telegram Stars / Premium ===================== */
-let dnTab="stars";                                  // stars | premium
-let dnStars={pick:250, custom:""};                  // pick: qty выбранного пакета или "custom"
-let dnPremium=6;                                    // выбранный срок Premium, мес.
-let dnRcpt={mode:"self", user:""};                  // self | gift
 const DN_STAR_D="M12 2.9L14.53 9.42L21.51 9.81L16.09 14.23L17.88 20.99L12 17.2L6.12 20.99L7.91 14.23L2.49 9.81L9.47 9.42Z";
 const DN_SPARK_D="M12 1.5c.7 5.2 2.8 7.3 8 8-5.2.7-7.3 2.8-8 8-.7-5.2-2.8-7.3-8-8 5.2-.7 7.3-2.8 8-8z";
-const TG_USERNAME_RE=/^[a-zA-Z][a-zA-Z0-9_]{3,30}[a-zA-Z0-9]$/;   // 5–32 символа, как в Telegram
+// @username в Telegram: 4–32 символа (4 — коллекционные ники Fragment), латиница/цифры/_,
+// начинается с буквы, не заканчивается на _
+const TG_USERNAME_RE=/^[a-zA-Z][a-zA-Z0-9_]{2,30}[a-zA-Z0-9]$/;
+const DN_USER_RULES="4–32 символа: латиница, цифры и _; начинается с буквы, не заканчивается на _";
+
+// Приводим конфиг к числам: прощаем кавычки ("76") и запятую внутри кавычек ("75,5").
+function dnNum(v){ if(v==null||v==="") return null; const n=Number(String(v).replace(/\s/g,"").replace(",",".")); return isFinite(n)?n:null; }
+(function normalizeDonate(){
+  const D=DONATE;
+  const tagOk=(t)=>t&&typeof t==="object"&&t.t?{t:String(t.t),k:["hot","best","pop"].includes(t.k)?t.k:"pop"}:null;
+  D.stars=(Array.isArray(D.stars)?D.stars:[]).map(p=>({qty:Math.round(dnNum(p&&p.qty)||0),price:dnNum(p&&p.price),tag:tagOk(p&&p.tag),default:!!(p&&p.default)}))
+    .filter((p,i,a)=>p.qty>0&&a.findIndex(x=>x.qty===p.qty)===i);
+  D.premium=(Array.isArray(D.premium)?D.premium:[]).map(p=>({months:Math.round(dnNum(p&&p.months)||0),price:dnNum(p&&p.price),tag:tagOk(p&&p.tag),default:!!(p&&p.default)}))
+    .filter((p,i,a)=>p.months>0&&a.findIndex(x=>x.months===p.months)===i);
+  D.starRate=dnNum(D.starRate);
+  D.starsMin=Math.max(1,Math.round(dnNum(D.starsMin)||50));
+  D.starsMax=Math.max(D.starsMin,Math.round(dnNum(D.starsMax)||100000));
+  D.starsStep=Math.max(1,Math.round(dnNum(D.starsStep)||50));
+  D.currency=String(D.currency||"руб. ПМР");
+  D.manager=String(D.manager||"").trim();
+})();
+
+let dnTab="stars";                                  // stars | premium
+let dnStars={pick:null, custom:"", prev:null};      // pick: qty пакета или "custom"; prev — пакет до «своего количества»
+let dnPremium=null;                                 // выбранный срок Premium, мес.
+let dnRcpt={mode:"self", self:"", gift:""};         // self | gift; ники храним отдельно для каждого режима
+
+function hasPrice(p){ return typeof p==="number" && isFinite(p) && p>0; }
+function dnDefaultPack(){
+  const L=DONATE.stars, ok=L.filter(p=>hasPrice(p.price));
+  const d=ok.find(p=>p.default)||ok.find(p=>p.tag&&p.tag.k==="hot")||ok[0]||L[0];
+  return d?d.qty:"custom";
+}
+function dnDefaultPlan(){
+  const L=DONATE.premium, ok=L.filter(p=>hasPrice(p.price));
+  const d=ok.find(p=>p.default)||ok.find(p=>p.tag)||ok[0]||L[0];
+  return d?d.months:null;
+}
+// если выбранного пакета/плана больше нет в конфиге — берём вариант по умолчанию
+function dnEnsureSel(){
+  if(dnStars.pick!=="custom" && !DONATE.stars.some(p=>p.qty===dnStars.pick)) dnStars.pick=dnDefaultPack();
+  if(!DONATE.premium.some(p=>p.months===dnPremium)) dnPremium=dnDefaultPlan();
+}
 function ensureDnDefs(){
   if(el("dnDefs")) return;
   document.body.insertAdjacentHTML("afterbegin",`<svg id="dnDefs" class="dn-defs" aria-hidden="true" focusable="false"><defs>
@@ -1772,28 +1841,37 @@ function dnStar(size=24,grad="dnGold"){
   return `<svg viewBox="0 0 24 24" style="width:${size}px;height:${size}px"><path d="${DN_STAR_D}" fill="url(#${grad})" stroke="url(#${grad})" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.6 9.9l1.5-3.4" stroke="rgba(255,255,255,.8)" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg>`;
 }
 function plural(n,one,few,many){ const a=Math.abs(n)%100, b=a%10; if(a>10&&a<20) return many; if(b>1&&b<5) return few; if(b===1) return one; return many; }
-function starsWord(n){ return plural(n,"звезда","звезды","звёзд"); }
+function starsWord(n){ return plural(n,"звезда","звезды","звёзд"); }          // 1 звезда, 2 звезды, 5 звёзд
+function starsWordGen(n){ return plural(n,"звезды","звёзд","звёзд"); }        // от 1 звезды, от 5 звёзд
 function monthsWord(n){ return plural(n,"месяц","месяца","месяцев"); }
 function fmtPmrNum(n){ return Number(n).toLocaleString("ru-RU",{maximumFractionDigits:2}); }
-function fmtPmr(n){ return fmtPmrNum(n)+" "+DONATE.currency; }
-function hasPrice(p){ return typeof p==="number" && isFinite(p) && p>0; }
+function fmtPmr(n,cur){ return fmtPmrNum(n)+" "+(cur||DONATE.currency); }   // текст (не HTML) — экранируйте при вставке
 function haptic(kind="select"){
   try{ const h=window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.HapticFeedback; if(!h) return;
     if(kind==="select") h.selectionChanged(); else h.impactOccurred(kind); }catch(e){}
 }
-function normTgUser(v){ return String(v||"").trim().replace(/^https?:\/\/t\.me\//i,"").replace(/^@+/,"").trim(); }
+// "@name", "t.me/name", "https://telegram.me/name?start=x" -> "name"
+function normTgUser(v){
+  return String(v||"").trim()
+    .replace(/^(?:https?:\/\/)?(?:www\.)?(?:t|telegram)\.me\//i,"")
+    .replace(/[/?#].*$/,"").replace(/^@+/,"").replace(/\s+/g,"");
+}
+function dnManagerName(){ const m=normTgUser(DONATE.manager); return m&&TG_USERNAME_RE.test(m)?m:null; }
+if(DONATE.manager && !dnManagerName()) console.warn("[PMR] DONATE.manager задан неверно — чат с менеджером не откроется:",DONATE.manager);
 function dnCustomQty(){ return parseInt(String(dnStars.custom||"").replace(/\D/g,""),10)||0; }
-// текущий выбор товара -> {ok, kind, qty|months, price, title, err}
+// цена «своего количества»: снимаем шум float до округления вверх (0.55*100 = 55.000…01 → 55, а не 56)
+function dnCustomPrice(q){ return Math.ceil(Math.round(q*DONATE.starRate*1e6)/1e6); }
+// текущий выбор товара -> {ok, kind, qty|months, price, title, short, err}
 function dnSelection(){
   if(dnTab==="stars"){
     if(dnStars.pick==="custom"){
       const q=dnCustomQty();
       if(!q) return {ok:false,kind:"stars",err:"Введите количество звёзд"};
-      if(q<DONATE.starsMin) return {ok:false,kind:"stars",err:`Минимум ${fmtInt(DONATE.starsMin)} звёзд`};
-      if(q>DONATE.starsMax) return {ok:false,kind:"stars",err:`Максимум ${fmtInt(DONATE.starsMax)} звёзд`};
+      if(q<DONATE.starsMin) return {ok:false,kind:"stars",err:`Минимум ${fmtInt(DONATE.starsMin)} ${starsWord(DONATE.starsMin)}`};
+      if(q>DONATE.starsMax) return {ok:false,kind:"stars",err:`Максимум ${fmtInt(DONATE.starsMax)} ${starsWord(DONATE.starsMax)}`};
       if(!hasPrice(DONATE.starRate)) return {ok:false,kind:"stars",err:"Цена уточняется"};
       const t=`${fmtInt(q)} ${starsWord(q)}`;
-      return {ok:true,kind:"stars",qty:q,price:Math.ceil(q*DONATE.starRate),title:t,short:t};
+      return {ok:true,kind:"stars",qty:q,price:dnCustomPrice(q),title:t,short:t};
     }
     const p=DONATE.stars.find(x=>x.qty===dnStars.pick);
     if(!p) return {ok:false,kind:"stars",err:"Выберите пакет звёзд"};
@@ -1806,34 +1884,51 @@ function dnSelection(){
   if(!hasPrice(p.price)) return {ok:false,kind:"premium",err:"Цена уточняется"};
   return {ok:true,kind:"premium",months:p.months,price:p.price,title:`Telegram Premium · ${p.months} ${monthsWord(p.months)}`,short:`Premium · ${p.months} мес.`};
 }
+function dnSelfHint(){
+  const u=tgUser();
+  return u ? "В вашем Telegram не задано имя пользователя. Задайте его в Настройках Telegram или введите @username вручную."
+           : "Укажите ваш @username в Telegram — на него будет зачислен товар.";
+}
+const DN_GIFT_HINT="Укажите @username друга — товар придёт ему как подарок.";
 // получатель -> {ok, user, err, soft}  (soft — поле просто пустое, не ошибка формата)
 function dnRecipient(){
   if(dnRcpt.mode==="self"){ const u=tgUser(); if(u&&u.username) return {ok:true,user:u.username}; }
-  const v=normTgUser(dnRcpt.user);
+  const v=normTgUser(dnRcpt[dnRcpt.mode]);
   if(!v) return {ok:false,soft:true,err:dnRcpt.mode==="self"?"Укажите ваш @username в Telegram":"Укажите @username получателя"};
-  if(!TG_USERNAME_RE.test(v)) return {ok:false,err:"5–32 символа: латиница, цифры и _, начинается с буквы"};
+  if(!TG_USERNAME_RE.test(v)) return {ok:false,err:DN_USER_RULES};
   return {ok:true,user:v};
 }
 
+function dnOrdersBtnHTML(pend){
+  return `<button class="iconbtn" id="dnOrdTop" data-act="dn-orders" title="Мои заказы" aria-label="Мои заказы">${I.bag}${pend?`<i class="dn-badge">${pend}</i>`:""}</button>`;
+}
+function dnOrdersRowHTML(pend){
+  return `<button class="myorders-btn" id="dnOrdRow" data-act="dn-orders">
+      <span class="ic">${I.bag}</span>
+      <span class="tx"><b>Мои заказы</b><span>Stars и Premium, оформленные с этого устройства</span></span>
+      ${pend?`<span class="cnt">${pend}</span>`:`<span class="ch" style="color:var(--ink-4)">${I.chev}</span>`}
+    </button>`;
+}
+function dnPending(){ return (S.dnOrders||[]).filter(o=>o.status==="pending").length; }
 function renderDonate(){
-  ensureDnDefs();
-  const pend=(S.dnOrders||[]).filter(o=>o.status==="pending").length;
+  ensureDnDefs(); dnDelegate(); dnEnsureSel();
+  const pend=dnPending();
   const sparks=[[62,9,9,0],[70,58,8,1.2],[92,66,6,2.1],[52,90,7,.6],[95,36,6,1.7],[84,90,5,2.6],[2,52,6,3.1],[40,4,5,1.9]]
     .map(([x,y,s,d])=>`<svg viewBox="0 0 24 24" style="left:${x}%;top:${y}%;width:${s}px;height:${s}px;animation-delay:${d}s"><path d="${DN_SPARK_D}" fill="currentColor"/></svg>`).join("");
   el("app").innerHTML=`
   <div class="screen dn">
     <div class="topbar">
       <h1>Донат</h1>
-      ${DONATE.draft?`<span class="pill test">Цены предварительные</span>`:`<span class="pill">Рубли ПМР</span>`}
-      <button class="iconbtn" data-act="dn-orders" title="Мои заказы">${I.bag}${pend?`<i class="dn-badge">${pend}</i>`:""}</button>
+      ${DONATE.draft?`<span class="pill test dn-draft"><span class="l">Цены предварительные</span><span class="s">Цены предв.</span></span>`:`<span class="pill">Рубли ПМР</span>`}
+      ${dnOrdersBtnHTML(pend)}
     </div>
     <div class="dn-hero">
       <div class="dn-fx" aria-hidden="true">${sparks}</div>
       <div class="dn-hero-ic" aria-hidden="true">${dnStar(92)}</div>
       <span class="dn-kicker">TELEGRAM</span>
       <h2>Звёзды и Premium за рубли ПМР</h2>
-      <p>Пополняйте Telegram Stars и подключайте Premium — себе или в подарок по @username.</p>
-      <div class="dn-chips"><span>${I.check}Оплата в рублях ПМР</span><span>${I.gift}Можно в подарок</span></div>
+      <p>Покупайте Telegram Stars и Premium — себе или в подарок другу по @username.</p>
+      <div class="dn-chips"><span>${I.wallet}Цены в рублях ПМР</span><span>${I.gift}Можно в подарок</span></div>
     </div>
     <div class="dn-seg" id="dnSeg" data-tab="${dnTab}">
       <i class="dn-seg-ind"></i>
@@ -1847,11 +1942,7 @@ function renderDonate(){
       <div class="dn-sum-l"><span class="k" id="dnWhat"></span><b class="dn-total" id="dnTotal"></b></div>
       <button class="dn-cta ${dnTab}" id="dnCta" data-act="dn-checkout">Оформить ${I.chev}</button>
     </div>
-    <button class="myorders-btn" data-act="dn-orders">
-      <span class="ic">${I.bag}</span>
-      <span class="tx"><b>Мои заказы</b><span>Stars и Premium, оформленные с этого устройства</span></span>
-      ${pend?`<span class="cnt">${pend}</span>`:`<span class="ch" style="color:var(--ink-4)">${I.chev}</span>`}
-    </button>
+    ${dnOrdersRowHTML(pend)}
     <div class="sec-head"><h2>Как это работает</h2></div>
     <div class="dn-card" style="padding:6px 14px">
       <div class="dn-step"><span class="n">1</span><div><b>Выберите товар</b><span>Пакет звёзд, своё количество или срок Telegram Premium.</span></div></div>
@@ -1860,7 +1951,15 @@ function renderDonate(){
     </div>
     <p class="pagenote">Цены указаны в рублях ПМР. Telegram, Telegram Stars и Telegram Premium — сервисы Telegram; PMR Wallet не является официальным представителем Telegram.</p>
   </div>`;
-  dnBind();
+  dnSync();
+}
+// фоновое обновление (баланс/курсы каждые 30 с) не должно перерисовывать экран — иначе
+// поле ввода теряет фокус и закрывается клавиатура. Обновляем только счётчики и итог.
+function dnRefreshLight(){
+  const pend=dnPending();
+  const top=el("dnOrdTop"); if(top) top.outerHTML=dnOrdersBtnHTML(pend);
+  const row=el("dnOrdRow"); if(row) row.outerHTML=dnOrdersRowHTML(pend);
+  dnSync();
 }
 function dnBodyHTML(){
   if(dnTab==="stars"){
@@ -1868,7 +1967,7 @@ function dnBodyHTML(){
     const packs=DONATE.stars.map(p=>{
       const on=dnStars.pick===p.qty;
       return `<button class="dn-pack ${on?"on":""}" data-act="dn-pack" data-q="${p.qty}">
-        ${p.tag?`<span class="dn-tag ${esc(p.tag.k)}">${esc(p.tag.t)}</span>`:""}
+        ${p.tag?`<span class="dn-tag ${p.tag.k}">${esc(p.tag.t)}</span>`:""}
         <span class="dn-stars">${cluster(p.qty)}</span>
         <span class="dn-qty">${fmtInt(p.qty)}</span>
         <span class="dn-unit">${starsWord(p.qty)}</span>
@@ -1878,31 +1977,33 @@ function dnBodyHTML(){
     }).join("");
     const cOn=dnStars.pick==="custom";
     return `<div class="sec-head"><h2>Пакеты звёзд</h2><span class="count">Telegram Stars</span></div>
-      <div class="dn-grid">${packs}</div>
+      ${packs?`<div class="dn-grid">${packs}</div>`:""}
       <div class="dn-custom ${cOn?"on":""}" id="dnCustom">
-        <div class="lbl"><b>Своё количество</b><span id="dnCustomHint">от ${fmtInt(DONATE.starsMin)} звёзд</span></div>
+        <div class="lbl"><b>Своё количество</b><span id="dnCustomHint">от ${fmtInt(DONATE.starsMin)} ${starsWordGen(DONATE.starsMin)}</span></div>
         <div class="dn-stepper">
           <button data-act="dn-step" data-d="-1" aria-label="Меньше">${I.minus}</button>
-          <input id="dnCustomIn" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="${DONATE.starsMin}" value="${esc(dnStars.custom)}">
+          <input id="dnCustomIn" inputmode="numeric" autocomplete="off" maxlength="${String(DONATE.starsMax).length}" placeholder="${DONATE.starsMin}" value="${esc(dnStars.custom)}" aria-label="Количество звёзд">
           <button data-act="dn-step" data-d="1" aria-label="Больше">${I.plus}</button>
         </div>
       </div>`;
   }
   const perks=[
-    [I.noads,"Без рекламы","#f6465d"],[I.cloud,"Файлы до 4 ГБ","#2f6bff"],
+    [I.noads,"Без рекламы","#f6465d"],[I.cloud,"Файлы до 4\u00a0ГБ","#2f6bff"],
     [I.mic,"Голосовые в текст","#10b981"],[I.bolt,"Быстрая загрузка","#f5a524"],
     [I.smile,"Эмодзи-статусы","#8b5cf6"],["×2","Удвоенные лимиты","#e05ccf"],
   ].map(([ic,t,c])=>`<div class="dn-perk"><i style="background:${c}">${ic}</i>${t}</div>`).join("");
-  const base=DONATE.premium.find(p=>hasPrice(p.price));
+  // скидка считается от цены за месяц самого короткого плана с ценой
+  const base=DONATE.premium.filter(p=>hasPrice(p.price)).reduce((a,p)=>!a||p.months<a.months?p:a,null);
   const baseMo=base?base.price/base.months:0;
   const plans=DONATE.premium.map(p=>{
     const on=dnPremium===p.months, ok=hasPrice(p.price);
     const mo=ok?p.price/p.months:0;
     const save=ok&&baseMo>0?Math.round((1-mo/baseMo)*100):0;
     return `<button class="dn-plan ${on?"on":""}" data-act="dn-plan" data-m="${p.months}">
+      ${p.tag?`<span class="dn-tag ${p.tag.k}">${esc(p.tag.t)}</span>`:""}
       <span class="dn-radio"></span>
-      <span class="pt"><b>${p.months} ${monthsWord(p.months)}${save>0?`<span class="dn-save">−${save}%</span>`:""}${p.tag?`<span class="dn-tag ${esc(p.tag.k)}">${esc(p.tag.t)}</span>`:""}</b>
-        <span>${ok?`≈ ${fmtPmrNum(Math.round(mo))} руб. в месяц`:"Цена уточняется"}</span></span>
+      <span class="pt"><b>${p.months} ${monthsWord(p.months)}${save>0?`<i class="dn-save">−${save}%</i>`:""}</b>
+        <span>${ok?`≈ ${esc(fmtPmr(Math.round(mo)))} / мес.`:"Цена уточняется"}</span></span>
       <span class="pp"><b>${ok?fmtPmrNum(p.price):"—"}</b><span>${esc(DONATE.currency)}</span></span>
     </button>`;
   }).join("");
@@ -1914,17 +2015,18 @@ function dnBodyHTML(){
 function dnRcptHTML(){
   const u=tgUser(), self=dnRcpt.mode==="self";
   const me=self&&u&&u.username;
-  const nameTxt=u?[u.first_name,u.last_name].filter(Boolean).join(" "):"";
+  const nameTxt=u?[u.first_name,u.last_name].filter(Boolean).join(" ").trim():"";
+  const letter=((nameTxt||(u&&u.username)||"").match(/\p{L}|\p{N}/u)||["@"])[0];
   return `<div class="dn-rmode">
       <button data-act="dn-rcpt" data-v="self" class="${self?"on":""}">${I.user} Себе</button>
       <button data-act="dn-rcpt" data-v="gift" class="${self?"":"on"}">${I.gift} В подарок</button>
     </div>
-    ${me?`<div class="dn-me"><span class="dn-ava">${esc((nameTxt||u.username).trim().charAt(0)||"@")}</span>
+    ${me?`<div class="dn-me"><span class="dn-ava">${esc(letter)}</span>
         <div class="who"><b>${esc(nameTxt||"Ваш аккаунт")}</b><span>@${esc(u.username)}</span></div><span class="ok">${I.check}</span></div>
       <p class="dn-hint">Товар будет зачислен на ваш аккаунт Telegram.</p>`
-    :`<div class="dn-at"><input class="input" id="dnUser" maxlength="40" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"
-        placeholder="${self?"ваш_username":"username_друга"}" value="${esc(dnRcpt.user)}"></div>
-      <p class="dn-hint" id="dnHint">${self?"Укажите ваш @username в Telegram — на него будет зачислен товар.":"Укажите @username друга — товар придёт ему как подарок."}</p>`}`;
+    :`<div class="dn-at"><input class="input" id="dnUser" maxlength="64" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"
+        placeholder="${self?"ваш_username":"username_друга"}" value="${esc(dnRcpt[dnRcpt.mode])}" aria-label="@username"></div>
+      <p class="dn-hint" id="dnHint">${self?dnSelfHint():DN_GIFT_HINT}</p>`}`;
 }
 // обновить итог/кнопку без перерисовки экрана (чтобы не терять фокус в полях)
 function dnSync(){
@@ -1937,49 +2039,64 @@ function dnSync(){
   // подсказка у своего количества
   const ch=el("dnCustomHint");
   if(ch){
-    const q=dnCustomQty();
-    ch.textContent= dnStars.pick==="custom"&&sel.ok ? `= ${fmtPmr(sel.price)}` : (dnStars.pick==="custom"&&q ? sel.err : `от ${fmtInt(DONATE.starsMin)} звёзд`);
-    ch.style.color= dnStars.pick==="custom"&&q&&!sel.ok ? "var(--sell)" : "";
+    const q=dnCustomQty(), custom=dnStars.pick==="custom";
+    ch.textContent= custom&&sel.ok ? `= ${fmtPmr(sel.price)}` : (custom&&q ? sel.err : `от ${fmtInt(DONATE.starsMin)} ${starsWordGen(DONATE.starsMin)}`);
+    ch.style.color= custom&&q&&!sel.ok ? "var(--sell)" : "";
   }
   // подсказка у получателя
   const inp=el("dnUser"), hint=el("dnHint");
   if(inp){
+    const val=String(dnRcpt[dnRcpt.mode]||"").trim();
     inp.classList.remove("ok","bad");
-    if(dnRcpt.user.trim()) inp.classList.add(rc.ok?"ok":"bad");
+    if(val) inp.classList.add(rc.ok?"ok":"bad");
     if(hint){
-      if(!dnRcpt.user.trim()){ hint.className="dn-hint"; hint.textContent=dnRcpt.mode==="self"?"Укажите ваш @username в Telegram — на него будет зачислен товар.":"Укажите @username друга — товар придёт ему как подарок."; }
+      if(!val){ hint.className="dn-hint"; hint.textContent=dnRcpt.mode==="self"?dnSelfHint():DN_GIFT_HINT; }
       else if(rc.ok){ hint.className="dn-hint good"; hint.textContent=`Получатель: @${rc.user}`; }
       else { hint.className="dn-hint bad"; hint.textContent=rc.err; }
     }
   }
 }
-function dnBind(){
-  const ci=el("dnCustomIn");
-  if(ci){
-    ci.addEventListener("input",()=>{
-      const d=ci.value.replace(/\D/g,"").slice(0,6);
-      if(ci.value!==d) ci.value=d;
-      dnStars.custom=d; dnSelectPack("custom");
-    });
-    ci.addEventListener("focus",()=>{ if(dnStars.pick!=="custom"){ dnSelectPack("custom"); } });
-    ci.addEventListener("keydown",e=>{ if(e.key==="Enter") ci.blur(); });
-  }
-  const ui=el("dnUser");
-  if(ui){
-    ui.addEventListener("input",()=>{
-      const n=normTgUser(ui.value).replace(/\s+/g,"");
-      if(n!==ui.value) ui.value=n;
-      dnRcpt.user=n; dnSync();
-    });
-    ui.addEventListener("keydown",e=>{ if(e.key==="Enter") ui.blur(); });
-  }
-  dnSync();
+// Поля ввода обрабатываем делегированно (один раз на документ), поэтому частичные
+// перерисовки (#dnBody, #dnRcpt) не плодят обработчики.
+let _dnDelegated=false;
+function dnDelegate(){
+  if(_dnDelegated) return; _dnDelegated=true;
+  document.addEventListener("input",e=>{
+    const t=e.target; if(!t||view!=="donate") return;
+    if(t.id==="dnCustomIn"){
+      const d=t.value.replace(/\D/g,"").slice(0,String(DONATE.starsMax).length);
+      if(t.value!==d) t.value=d;
+      dnStars.custom=d;
+      if(d){ if(dnStars.pick!=="custom"){ dnStars.prev=dnStars.pick; dnSelectPack("custom"); } else dnSync(); }
+      else if(dnStars.pick==="custom" && DONATE.stars.some(p=>p.qty===dnStars.prev)) dnSelectPack(dnStars.prev); // стёрли — вернуть пакет
+      else dnSync();
+    } else if(t.id==="dnUser"){
+      const n=normTgUser(t.value);
+      if(n!==t.value) t.value=n;
+      dnRcpt[dnRcpt.mode]=n; dnSync();
+    }
+  });
+  document.addEventListener("keydown",e=>{
+    const t=e.target;
+    if(e.key==="Enter" && t && (t.id==="dnCustomIn"||t.id==="dnUser")){ e.preventDefault(); t.blur(); }
+  });
 }
 function dnSelectPack(q){
   dnStars.pick=q;
   document.querySelectorAll(".dn-pack").forEach(n=>n.classList.toggle("on",Number(n.dataset.q)===q));
   const c=el("dnCustom"); if(c) c.classList.toggle("on",q==="custom");
   dnSync();
+}
+// кнопки − / + у «своего количества»: от введённого числа, а если пусто — от выбранного пакета
+function dnStep(dir){
+  const step=DONATE.starsStep, min=DONATE.starsMin, max=DONATE.starsMax;
+  const base=dnCustomQty() || (typeof dnStars.pick==="number" ? dnStars.pick : 0);
+  let q= !base ? min : dir>0 ? Math.floor(base/step)*step+step : Math.ceil(base/step)*step-step;
+  q=Math.min(max,Math.max(min,q));
+  if(dnStars.pick!=="custom") dnStars.prev=dnStars.pick;
+  dnStars.custom=String(q);
+  const i=el("dnCustomIn"); if(i) i.value=dnStars.custom;
+  dnSelectPack("custom"); haptic();
 }
 function dnSwitchTab(t){
   if(t!=="stars"&&t!=="premium") return;
@@ -1989,14 +2106,14 @@ function dnSwitchTab(t){
   if(seg){ seg.dataset.tab=t; seg.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v===t)); }
   const body=el("dnBody");
   if(body){ body.innerHTML=dnBodyHTML(); body.classList.remove("dn-body-anim"); void body.offsetWidth; body.classList.add("dn-body-anim"); }
-  dnBind();
+  dnSync();
 }
 function dnSetRcpt(mode){
   if(mode!=="self"&&mode!=="gift") return;
-  if(dnRcpt.mode!==mode){ dnRcpt.mode=mode; dnRcpt.user=""; haptic(); }
+  if(dnRcpt.mode!==mode){ dnRcpt.mode=mode; haptic(); }
   const box=el("dnRcpt"); if(box) box.innerHTML=dnRcptHTML();
-  dnBind();
-  if(mode==="gift"){ const i=el("dnUser"); if(i) setTimeout(()=>i.focus(),60); }
+  dnSync();
+  if(mode==="gift"&&!dnRcpt.gift){ const i=el("dnUser"); if(i) setTimeout(()=>i.focus(),60); }
 }
 function dnCheckout(){
   const sel=dnSelection();
@@ -2004,65 +2121,78 @@ function dnCheckout(){
   const rc=dnRecipient();
   if(!rc.ok){ toast(rc.err,"err"); const i=el("dnUser"); if(i){ i.focus(); i.scrollIntoView({behavior:"smooth",block:"center"}); } return; }
   haptic("light");
+  const mgr=dnManagerName();
   const icon=sel.kind==="stars"?dnStar(34):dnStar(34,"dnPrem");
+  const note=(mgr
+      ?"После подтверждения откроется чат с менеджером с готовым текстом заказа — он пришлёт реквизиты для оплаты в рублях ПМР."
+      :"Приём оплаты ещё подключается. Заявка сохранится на этом устройстве в разделе «Мои заказы» со статусом «Ожидает оплаты».")
+    +(DONATE.draft?(mgr?" Цены предварительные — итоговую сумму подтвердит менеджер.":" Цены предварительные — итоговая сумма может измениться."):"");
   openModal(`${sheetHead("Подтверждение")}
     <div class="dn-conf ${sel.kind}"><span class="ic">${icon}</span><div><b>${esc(sel.title)}</b><span>для @${esc(rc.user)}</span></div></div>
     <div class="kv"><span class="k">Товар</span><span class="v">${sel.kind==="stars"?`${fmtInt(sel.qty)} ⭐`:`Premium · ${sel.months} мес.`}</span></div>
     <div class="kv"><span class="k">Получатель</span><span class="v">@${esc(rc.user)}</span></div>
-    <div class="kv"><span class="k">К оплате</span><span class="v">${fmtPmr(sel.price)}</span></div>
-    <div class="infobox" style="margin:12px 0 16px">${I.info}<div>${DONATE.manager
-      ?"После подтверждения откроется чат с менеджером с готовым текстом заказа — он пришлёт реквизиты для оплаты в рублях ПМР."
-      :"Заказ сохранится в разделе «Мои заказы» со статусом «Ожидает оплаты». Оплата — в рублях ПМР."}</div></div>
-    <button class="dn-cta block ${sel.kind}" data-act="dn-confirm">${I.check} Подтвердить заказ</button>`);
+    <div class="kv"><span class="k">К оплате</span><span class="v">${esc(fmtPmr(sel.price))}</span></div>
+    <div class="infobox" style="margin:12px 0 16px">${I.info}<div>${note}</div></div>
+    <button class="dn-cta block ${sel.kind}" data-act="dn-confirm">${I.check} ${mgr?"Подтвердить заказ":"Оставить заявку"}</button>`);
 }
 function dnOrderText(o){
-  return `Заказ ${o.id}\n${o.title}\nПолучатель: @${o.user}\nСумма: ${fmtPmr(o.price)}`;
+  return `Здравствуйте! Хочу оплатить заказ ${o.id}\n${o.kind==="premium"?"":"Telegram Stars: "}${o.title}\nПолучатель: @${o.user}\nСумма: ${fmtPmr(o.price,o.cur)}`;
 }
 function dnManagerLink(o){
-  const m=normTgUser(DONATE.manager);
-  if(!m||!TG_USERNAME_RE.test(m)) return null;
+  const m=dnManagerName(); if(!m) return null;
   return `https://t.me/${m}?text=${encodeURIComponent(dnOrderText(o))}`;
 }
 function openTgLink(url){
   try{ const tg=window.Telegram&&window.Telegram.WebApp; if(tg&&tg.openTelegramLink&&tg.initData){ tg.openTelegramLink(url); return; } }catch(e){}
   window.open(url,"_blank","noopener");
 }
+function dnNewId(){
+  let id;
+  do{
+    const r=crypto.getRandomValues(new Uint32Array(1))[0].toString(36).toUpperCase().padStart(4,"0").slice(-4);
+    id="DN-"+Date.now().toString(36).toUpperCase().slice(-4)+r;
+  }while((S.dnOrders||[]).some(o=>o.id===id));
+  return id;
+}
 function dnConfirm(){
   const sel=dnSelection(), rc=dnRecipient();
   if(!sel.ok||!rc.ok){ closeModal(); return dnCheckout(); }
-  const o={ id:"DN-"+Date.now().toString(36).slice(-6).toUpperCase(), kind:sel.kind, qty:sel.qty||null, months:sel.months||null,
+  const o={ id:dnNewId(), kind:sel.kind, qty:sel.qty||null, months:sel.months||null,
     title:sel.title, short:sel.short, user:rc.user, price:sel.price, cur:DONATE.currency, ts:Date.now(), status:"pending" };
   S.dnOrders=S.dnOrders||[]; S.dnOrders.unshift(o); save();
   closeModal(); haptic("medium");
   const link=dnManagerLink(o);
   renderDonate();
-  modalResult(true,"Заказ оформлен",`№ ${esc(o.id)} · ${esc(o.title)} для @${esc(o.user)}.<br>К оплате: <b>${fmtPmr(o.price)}</b>. Статус — «Ожидает оплаты».`);
+  modalResult(true, link?"Заказ оформлен":"Заявка сохранена",
+    `№ ${esc(o.id)} · ${esc(o.title)} для @${esc(o.user)}.<br>К оплате: <b>${esc(fmtPmr(o.price,o.cur))}</b>. Статус — «Ожидает оплаты».`
+    +(link?"<br>Сейчас откроется чат с менеджером.":"<br>Заявка доступна в разделе «Мои заказы»."));
   if(link) setTimeout(()=>openTgLink(link),350);
 }
 const DN_STATUS={pending:["active","Ожидает оплаты"],done:["completed","Выполнен"],canceled:["canceled","Отменён"]};
 function modalDonateOrders(){
   ensureDnDefs();
   const list=(S.dnOrders||[]).slice().sort((a,b)=>(a.status==="pending"?0:1)-(b.status==="pending"?0:1)||b.ts-a.ts);
-  const row=(o)=>{ const st=DN_STATUS[o.status]||DN_STATUS.pending;
+  const row=(o)=>{ const st=DN_STATUS[o.status]||DN_STATUS.pending, prem=o.kind==="premium";
     return `<button class="dn-ord" data-act="dn-order" data-id="${esc(o.id)}">
-      <span class="dn-ord-ic ${o.kind==="premium"?"premium":"stars"}">${o.kind==="premium"?dnStar(24,"dnPrem"):dnStar(24)}</span>
-      <span class="t"><b>${esc(o.short||o.title)}</b><span>@${esc(o.user)} · ${nowShort(o.ts)}</span></span>
-      <span class="r"><b>${fmtPmrNum(o.price)}</b><span class="statetag ${st[0]}">${st[1]}</span></span>
+      <span class="dn-ord-ic ${prem?"premium":"stars"}">${prem?dnStar(24,"dnPrem"):dnStar(24)}</span>
+      <span class="t"><b>${esc(o.short||o.title)}</b><span class="sub">@${esc(o.user)} · ${nowShort(o.ts)}</span><span class="statetag ${st[0]}">${st[1]}</span></span>
+      <span class="r"><b>${fmtPmrNum(o.price)}</b><small>${esc(o.cur||DONATE.currency)}</small></span>
     </button>`; };
   openModal(`${sheetHead("Мои заказы")}
     ${list.length?list.map(row).join(""):`<div class="empty">Заказов пока нет.<br>Выберите звёзды или Premium и нажмите «Оформить».</div>`}`);
 }
 function modalDonateOrder(id){
   const o=(S.dnOrders||[]).find(x=>x.id===id); if(!o) return modalDonateOrders();
-  const st=DN_STATUS[o.status]||DN_STATUS.pending;
+  const st=DN_STATUS[o.status]||DN_STATUS.pending, prem=o.kind==="premium";
   const link=o.status==="pending"?dnManagerLink(o):null;
   openModal(`${sheetHead("Заказ "+esc(o.id))}
-    <div class="dn-conf ${o.kind==="premium"?"premium":"stars"}"><span class="ic">${o.kind==="premium"?dnStar(34,"dnPrem"):dnStar(34)}</span><div><b>${esc(o.title)}</b><span>для @${esc(o.user)}</span></div></div>
+    <div class="dn-conf ${prem?"premium":"stars"}"><span class="ic">${prem?dnStar(34,"dnPrem"):dnStar(34)}</span><div><b>${esc(o.title)}</b><span>для @${esc(o.user)}</span></div></div>
     <div class="kv"><span class="k">Статус</span><span class="v"><span class="statetag ${st[0]}">${st[1]}</span></span></div>
-    <div class="kv"><span class="k">Сумма</span><span class="v">${fmtPmr(o.price)}</span></div>
+    <div class="kv"><span class="k">Получатель</span><span class="v">@${esc(o.user)}</span></div>
+    <div class="kv"><span class="k">Сумма</span><span class="v">${esc(fmtPmr(o.price,o.cur))}</span></div>
     <div class="kv"><span class="k">Оформлен</span><span class="v">${nowShort(o.ts)}</span></div>
     <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">
-      ${link?`<button class="dn-cta block ${o.kind==="premium"?"premium":"stars"}" data-act="dn-order-chat" data-id="${esc(o.id)}">Написать менеджеру ${I.out}</button>`:""}
+      ${link?`<button class="dn-cta block ${prem?"premium":"stars"}" data-act="dn-order-chat" data-id="${esc(o.id)}">Написать менеджеру ${I.out}</button>`:""}
       ${o.status==="pending"?`<button class="btn btn-ghost btn-block danger" data-act="dn-order-cancel" data-id="${esc(o.id)}">Отменить заказ</button>`:""}
       <button class="btn btn-ghost btn-block" data-act="dn-orders">${I.back} Все заказы</button>
     </div>`);
@@ -2070,7 +2200,7 @@ function modalDonateOrder(id){
 function dnCancelOrder(id){
   const o=(S.dnOrders||[]).find(x=>x.id===id);
   if(o&&o.status==="pending"){ o.status="canceled"; save(); toast("Заказ отменён",""); }
-  if(view==="donate") renderDonate();
+  if(view==="donate") dnRefreshLight();
   modalDonateOrders();
 }
 
@@ -3047,13 +3177,7 @@ async function act(name,ds={}){
     /* донат: Telegram Stars / Premium */
     case "dn-tab": dnSwitchTab(ds.v); break;
     case "dn-pack": { const q=Number(ds.q); if(DONATE.stars.some(p=>p.qty===q)){ dnSelectPack(q); haptic(); } } break;
-    case "dn-step": {
-      const step=DONATE.starsStep||50, cur=dnCustomQty();
-      let q= Number(ds.d)>0 ? (cur? Math.floor(cur/step)*step+step : DONATE.starsMin) : Math.ceil(cur/step)*step-step;
-      q=Math.min(DONATE.starsMax,Math.max(DONATE.starsMin,q));
-      dnStars.custom=String(q); const i=el("dnCustomIn"); if(i) i.value=dnStars.custom;
-      dnSelectPack("custom"); haptic(); break;
-    }
+    case "dn-step": dnStep(Number(ds.d)); break;
     case "dn-plan": { const m=Number(ds.m); if(DONATE.premium.some(p=>p.months===m)){ dnPremium=m; document.querySelectorAll(".dn-plan").forEach(n=>n.classList.toggle("on",Number(n.dataset.m)===m)); dnSync(); haptic(); } } break;
     case "dn-rcpt": dnSetRcpt(ds.v); break;
     case "dn-checkout": dnCheckout(); break;
